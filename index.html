@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobTrack Dashboard</title>
+
+  <!-- Tailwind + DaisyUI CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.1/dist/full.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-base-200 min-h-screen">
+
+  <!-- Navbar -->
+  <div class="navbar bg-neutral text-neutral-content px-6">
+    <div class="flex-1">
+      <h1 class="text-xl font-bold">Job Application Tracker</h1>
+    </div>
+  </div>
+
+  <!-- Dashboard Stats -->
+  <section class="p-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="stat bg-base-100 shadow rounded-lg">
+        <div class="stat-title">Available Jobs</div>
+        <div id="totalCount" class="stat-value">0</div>
+      </div>
+
+      <div class="stat bg-base-100 shadow rounded-lg">
+        <div class="stat-title">Interview</div>
+        <div id="interviewCount" class="stat-value text-primary">0</div>
+      </div>
+
+      <div class="stat bg-base-100 shadow rounded-lg">
+        <div class="stat-title">Rejected</div>
+        <div id="rejectedCount" class="stat-value text-error">0</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Available Jobs Section -->
+  <section class="p-6">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-bold">Available Jobs</h2>
+      <span class="badge badge-lg">
+        <span id="tabCount">0</span> Jobs
+      </span>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs tabs-boxed mb-6">
+      <button class="tab tab-active" data-tab="all">All</button>
+      <button class="tab" data-tab="interview">Interview</button>
+      <button class="tab" data-tab="rejected">Rejected</button>
+    </div>
+
+    <!-- Job Cards -->
+    <div id="jobContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    </div>
+
+  </section>
+
+  <script src="machine.js"></script>
+  <script src="application.js"></script>
+</body>
+</html>
